@@ -85,6 +85,7 @@ h1 { margin: 0 0 8px; font-size: clamp(32px, 6vw, 48px); line-height: 1.08; lett
 
 .button--primary { padding: 0 18px; background: var(--blue); color: #fff; }
 .button--primary:hover { background: var(--blue-dark); }
+.header .button { margin-top: 16px; text-decoration: none; }
 .button--analyze { width: 100%; margin-top: 16px; background: var(--ink); color: #fff; }
 .button--analyze:disabled { background: #d7dde6; color: #8a94a5; cursor: not-allowed; }
 

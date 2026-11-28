@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Aprende por semanas, practica y da seguimiento a tu avance en QUIMICA.">
+  <title>Mi aula | QUIMICA</title>
+  <link rel="stylesheet" href="./aula.css">
+</head>
+<body>
+  <main class="learning-app">
+    <header class="topbar">
+      <a class="brand" href="./aula.html" aria-label="QUIMICA, inicio del aula">
+        <span class="brand__mark">Q</span>
+        QUIMICA
+      </a>
+      <nav aria-label="Navegación principal">
+        <a class="nav-link" href="./index.html">Analizador documental</a>
+      </nav>
+    </header>
+
+    <section class="welcome">
+      <p class="eyebrow">Aula virtual</p>
+      <h1>Aprende a tu ritmo, semana a semana.</h1>
+      <p>Organiza el curso según el sílabo, estudia cada tema y comprueba tu avance con ejercicios.</p>
+    </section>
+
+    <p id="appStatus" class="notice" role="status" aria-live="polite"></p>
+
+    <section class="panel profile-panel" aria-labelledby="profileTitle">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Tu perfil de aprendizaje</p>
+          <h2 id="profileTitle">Datos del estudiante</h2>
+        </div>
+        <span id="profileSummary" class="profile-summary">Sin registrar</span>
+      </div>
+      <form id="profileForm" class="profile-form">
+        <label>Código de estudiante
+          <input id="studentCode" name="studentCode" maxlength="40" required autocomplete="off">
+        </label>
+        <label>Nombre
+          <input id="studentName" name="studentName" maxlength="100" required autocomplete="name">
+        </label>
+        <label>Correo
+          <input id="studentEmail" name="studentEmail" type="email" maxlength="254" required autocomplete="email">
+        </label>
+        <button class="button button--dark" type="submit">Guardar perfil</button>
+      </form>
+      <p class="hint">Este MVP guarda perfil, cursos y avance en el almacenamiento local de este navegador.</p>
+    </section>
+
+    <section class="panel import-panel" aria-labelledby="importTitle">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Crear un curso</p>
+          <h2 id="importTitle">Importar sílabo</h2>
+        </div>
+        <span class="step-tag">El orden del documento se conserva</span>
+      </div>
+      <p class="muted">Carga un PDF, DOCX, TXT o MD. La API extraerá el contenido y propondrá un curso por semanas.</p>
+      <form id="syllabusForm" class="upload-form">
+        <label class="file-picker">
+          <span>Seleccionar sílabo</span>
+          <input id="syllabusFile" type="file" accept=".pdf,.docx,.txt,.md" required>
+        </label>
+        <span id="selectedSyllabus" class="selected-file">Ningún archivo seleccionado</span>
+        <button id="importButton" class="button button--primary" type="submit" disabled>Analizar y crear curso</button>
+      </form>
+      <p class="hint">El servicio actual admite archivos de hasta 10 MB y requiere que AI_API_KEY esté configurada en Render.</p>
+    </section>
+
+    <section class="courses-section" aria-labelledby="coursesTitle">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Aprendizaje</p>
+          <h2 id="coursesTitle">Mis cursos</h2>
+        </div>
+        <span id="courseCount" class="count-tag">0 cursos</span>
+      </div>
+      <div id="courseList" class="course-grid"></div>
+      <div id="emptyCourses" class="empty-state">
+        <span class="empty-state__icon" aria-hidden="true">＋</span>
+        <h3>Aún no tienes cursos</h3>
+        <p>Registra tu perfil e importa un sílabo para crear el primer curso.</p>
+      </div>
+    </section>
+
+    <section id="courseWorkspace" class="workspace" hidden aria-labelledby="courseTitle">
+      <div class="workspace-heading">
+        <div>
+          <p id="courseDescription" class="eyebrow"></p>
+          <h2 id="courseTitle"></h2>
+        </div>
+        <button id="closeCourse" class="button button--outline" type="button">Volver a mis cursos</button>
+      </div>
+      <div class="course-progress">
+        <div class="progress-label">
+          <span id="progressText">0% completado</span>
+          <span id="coursePoints">0 puntos</span>
+        </div>
+        <div class="progress-track"><span id="progressBar"></span></div>
+      </div>
+      <div class="learning-layout">
+        <aside class="week-sidebar">
+          <h3>Ruta del curso</h3>
+          <ol id="weekList" class="week-list"></ol>
+        </aside>
+        <article class="lesson-panel">
+          <div class="lesson-heading">
+            <div>
+              <p id="weekLabel" class="eyebrow"></p>
+              <h3 id="weekTitle"></h3>
+            </div>
+            <span id="weekStatus" class="status-tag"></span>
+          </div>
+          <div id="topicChips" class="topic-list"></div>
+          <section class="lesson-section">
+            <h4>Marco teórico</h4>
+            <div id="theoryContent" class="prose"></div>
+          </section>
+          <section class="lesson-section">
+            <h4>Ejemplo guiado</h4>
+            <div id="guidedExample" class="prose"></div>
+          </section>
+          <section class="lesson-section">
+            <h4>Ejemplos resueltos</h4>
+            <ol id="solvedExamples" class="content-list"></ol>
+          </section>
+          <section class="lesson-section">
+            <h4>Preguntas conceptuales</h4>
+            <ol id="conceptQuestions" class="content-list"></ol>
+          </section>
+          <section class="lesson-section">
+            <h4>Objetivos de aprendizaje</h4>
+            <ul id="learningObjectives" class="content-list"></ul>
+          </section>
+          <section class="assessment-card">
+            <div>
+              <p class="eyebrow">Evaluación formativa</p>
+              <h4>Comprueba tu dominio</h4>
+              <p>Resuelve cinco ejercicios y compárate con la solución modelo. La autoevaluación es transparente y no sustituye una calificación docente.</p>
+            </div>
+            <div id="assessmentQuestions"></div>
+            <button id="submitAssessment" class="button button--primary" type="button">Calcular resultado</button>
+            <div id="assessmentResult" class="assessment-result" hidden></div>
+          </section>
+        </article>
+      </div>
+    </section>
+    <footer class="footer">QUIMICA · Plataforma de aprendizaje basada en sílabos</footer>
+  </main>
+  <script src="./aula.js"></script>
+</body>
+</html>
