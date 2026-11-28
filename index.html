@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Analizador de documentos</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <div>
+        <p class="eyebrow">Análisis inteligente</p>
+        <h1>¿De qué trata tu documento?</h1>
+        <p class="subtitle">Carga un archivo y obtén su tema, tipo de documento, resumen y palabras clave.</p>
+      </div>
+    </header>
+
+    <section class="uploader" id="dropZone" aria-labelledby="uploadTitle">
+      <div class="uploader__icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg>
+      </div>
+      <h2 id="uploadTitle">Arrastra tu documento aquí</h2>
+      <p>o selecciona un archivo desde tu equipo</p>
+      <label class="button button--primary" for="fileInput">Seleccionar archivo</label>
+      <input id="fileInput" type="file" accept=".pdf,.docx,.xls,.xlsx,.xlsm,.xlsb,.csv" hidden>
+      <p class="formats">PDF · Word · Excel · máximo 10 MB</p>
+    </section>
+
+    <div class="file" id="fileInfo" hidden>
+      <div class="file__icon" id="fileIcon">DOC</div>
+      <div class="file__details">
+        <strong id="fileName"></strong>
+        <span id="fileSize"></span>
+      </div>
+      <button class="file__remove" id="removeFile" type="button" aria-label="Quitar archivo">×</button>
+    </div>
+
+    <button class="button button--analyze" id="analyzeButton" type="button" disabled>
+      Analizar documento
+    </button>
+
+    <p class="status" id="status" role="status" aria-live="polite"></p>
+
+    <section class="result" id="result" hidden aria-live="polite">
+      <div class="result__top">
+        <div>
+          <p class="eyebrow">Resultado del análisis</p>
+          <h2 id="resultTitle"></h2>
+        </div>
+        <span class="type" id="resultType"></span>
+      </div>
+
+      <h3>Resumen</h3>
+      <p id="resultSummary"></p>
+
+      <h3>Temas principales</h3>
+      <div class="chips" id="resultTopics"></div>
+
+      <h3>Palabras clave</h3>
+      <div class="chips chips--muted" id="resultKeywords"></div>
+
+      <div class="audience">
+        <strong>Publico objetivo</strong>
+        <p id="resultAudience"></p>
+      </div>
+
+      <details class="text-preview">
+        <summary>Ver texto extraído</summary>
+        <pre id="resultText"></pre>
+      </details>
+    </section>
+  </main>
+  <script src="./script.js"></script>
+</body>
+</html>

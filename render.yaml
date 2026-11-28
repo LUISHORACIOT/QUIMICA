@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: proyectomruv-api
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: AI_API_KEY
+        sync: false
+      - key: ALLOWED_ORIGINS
+        value: https://luishoraciot.github.io

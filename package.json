@@ -1,0 +1,19 @@
+{
+  "name": "cuestionario-mruv",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Analizador inteligente de documentos PDF, Word y Excel",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.6.1",
+    "mammoth": "^1.10.0",
+    "pdfjs-dist": "^6.5.438",
+    "xlsx": "^0.18.5"
+  }
+}
